@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 27: Django ORM - Filtering and Displaying Data Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-orange-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 27: Django ORM — Filtering and Displaying Data</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we will dive deeper into Django by using its **ORM** to create and query data from the database. This allows us to interact with our models without writing any SQL code.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Creating a new model to represent a different type of data.</li>
+                <li>Using the Django Shell to add test data.</li>
+                <li>Filtering data from the database using a simple ORM query.</li>
+                <li>Creating a new view and template to display the filtered data.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below are the key code snippets for today's lesson. We will create a `Person` model, and then a view that specifically shows people over a certain age.
+            </p>
+            
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 1: Edit `myapp/models.py`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Add a new model to represent a person with a name and an age.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myapp/models.py
+from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return self.name
+
+# Add the new Person model here
+class Person(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+
+    def __str__(self):
+        return self.name
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 2: Update `myapp/views.py`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Create a new view that retrieves only the `Person` objects with an age greater than 30.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myapp/views.py
+from django.shortcuts import render
+from .models import Product, Person # Import the new Person model
+
+def home_view(request):
+    products = Product.objects.all()
+    context = {'products': products}
+    return render(request, 'home.html', context)
+
+# Add the new view here
+def people_over_30_view(request):
+    # Use the ORM's `filter` method with the `age__gt` lookup to get people older than 30.
+    people = Person.objects.filter(age__gt=30)
+    context = {'people': people}
+    return render(request, 'people_over_30.html', context)
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 3: Update `myapp/urls.py`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Add a new URL route to point to your new view.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myapp/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home_view, name='home'),
+    # Add the new URL pattern for the people over 30 view
+    path('people_over_30/', views.people_over_30_view, name='people_over_30'),
+]
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 4: Create the template `myapp/templates/people_over_30.html`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Create this new HTML file to display the data passed from the `people_over_30_view`.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code><!-- File: myapp/templates/people_over_30.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>People Over 30</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        h1 { color: #2C3E50; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 0.5rem; border-bottom: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>People Over 30</h1>
+    <ul>
+        {% for person in people %}
+        <li>{{ person.name }} ({{ person.age }} years old)</li>
+        {% empty %}
+        <li>No people over 30 found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-orange-600 hover:underline">Django QuerySet API Reference</a></li>
+                <li><a href="#" class="text-orange-600 hover:underline">How to use Django Shell</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

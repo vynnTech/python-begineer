@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 8: JavaScript Basics Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-green-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 8: JavaScript Basics — Variables, Data Types, Operators</h1>
+            <p class="text-gray-600 text-lg">
+                Welcome to Week 2! Today, we'll begin our journey into **JavaScript**, the language that makes your webpages interactive. You'll learn the most fundamental concepts: variables, data types, and operators.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Declaring variables with `let`, `const`, and `var`</li>
+                <li>The different data types in JavaScript (strings, numbers, booleans, arrays)</li>
+                <li>How to perform operations using operators (`+`, `-`, `=`, `===`)</li>
+                <li>Writing your first simple JavaScript function</li>
+            </ul>
+        </div>
+
+        <!-- Variables & Data Types Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Variables & Data Types</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                A **variable** is a container for a value, like a labeled box. In JavaScript, you can store different types of data in these variables.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Type</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Example</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">String</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`"Hello, World!"`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Text, enclosed in quotes.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Number</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`42`, `3.14`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Numerical values.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Boolean</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`true`, `false`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">A value that is either true or false.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Array</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`["apple", "banana"]`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">A list of items.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Operators Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Operators</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Operators are symbols that perform an operation on one or more values.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Operator</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Example</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`+`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`x + 5`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Addition, or string concatenation.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`-`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`y - 10`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Subtraction.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`=`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`let x = 1`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Assignment operator (assigns a value).</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`==`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">`x == 5`</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Equality (checks if values are equal).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: JavaScript Basics</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Click the button to run a simple JavaScript function and see variables and operators in action.
+            </p>
+            <div class="bg-gray-50 p-6 rounded-lg border-2 border-gray-200 text-center">
+                <button onclick="showBasics()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+                    Run JS Example
+                </button>
+                <div id="output" class="mt-4 text-left p-4 bg-gray-100 rounded-lg whitespace-pre-wrap"></div>
+            </div>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code>&lt;script&gt;
+  function showBasics() {
+    // Variables and data types
+    let name = "Alice"; // String
+    let age = 28; // Number
+    let isStudent = true; // Boolean
+    let hobbies = ["reading", "coding", "music"]; // Array
+
+    // Operators
+    let nextYearAge = age + 1;
+    let greeting = "Hello, " + name + "!";
+
+    // Output result
+    let output = `
+      ${greeting}
+      Age: ${age} (Next year: ${nextYearAge})
+      Student? ${isStudent}
+      Hobbies: ${hobbies.join(", ")}
+    `;
+
+    document.getElementById("output").innerHTML = output;
+  }
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-green-600 hover:underline">MDN Web Docs - JavaScript Basics</a></li>
+                <li><a href="#" class="text-green-600 hover:underline">W3Schools - JavaScript Tutorial</a></li>
+                <li><a href="#" class="text-green-600 hover:underline">Codecademy - Introduction to JavaScript</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

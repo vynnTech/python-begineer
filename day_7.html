@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 7: Mini Project - Static Webpage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdf6e3;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Using Flexbox to center the navigation links */
+        nav {
+            background-color: #eee8d5;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #586e75;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: #b58900;
+            color: white;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        /* Using position: fixed for the footer */
+        footer {
+            background-color: #073642;
+            color: #eee;
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Style the header separately from the rest of the body */
+        header {
+            background-color: #268bd2;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-cyan-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 7: Mini Project - A Static Webpage</h1>
+            <p class="text-gray-600 text-lg">
+                Congratulations! You've made it to the end of the first week. This mini-project combines everything you've learned so far—from semantic HTML to CSS layouts—to create a simple but complete webpage.
+            </p>
+        </div>
+
+        <!-- What You'll Build Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Build</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>A complete static webpage with a header, navigation, main content, and footer.</li>
+                <li>Utilizing semantic tags (`&lt;header&gt;`, `&lt;nav&gt;`, `&lt;main&gt;`, `&lt;section&gt;`, `&lt;footer&gt;`).</li>
+                <li>Styling the layout using CSS concepts like the Box Model and Flexbox.</li>
+                <li>Adding a simple contact form.</li>
+            </ul>
+        </div>
+
+        <!-- Example Page Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Complete Webpage</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Here is the full code for a basic static webpage. Feel free to modify the content and styling!
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdf6e3;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #268bd2;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #eee8d5;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #586e75;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: #b58900;
+      color: white;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    footer {
+      background-color: #073642;
+      color: #eee;
+      text-align: center;
+      padding: 15px 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Simple Static Webpage&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;nav&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#services"&gt;Services&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;section id="about"&gt;
+      &lt;h2&gt;About Us&lt;/h2&gt;
+      &lt;p&gt;Welcome to our simple static webpage built with HTML and CSS. This site demonstrates basic layout, navigation, and styling skills from Week 1 lessons.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="services"&gt;
+      &lt;h2&gt;Our Services&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Web Design&lt;/li&gt;
+        &lt;li&gt;Frontend Development&lt;/li&gt;
+        &lt;li&gt;Backend APIs&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact"&gt;
+      &lt;h2&gt;Contact Us&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for="name"&gt;Name:&lt;/label&gt;&lt;br /&gt;
+        &lt;input type="text" id="name" name="name" placeholder="Your Name" required /&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;label for="email"&gt;Email:&lt;/label&gt;&lt;br /&gt;
+        &lt;input type="email" id="email" name="email" placeholder="your.email@example.com" required /&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;label for="message"&gt;Message:&lt;/label&gt;&lt;br /&gt;
+        &lt;textarea id="message" name="message" rows="4" placeholder="Your message"&gt;&lt;/textarea&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;button type="submit"&gt;Send Message&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&copy; 2025 My Static Site&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+        </div>
+
+        <!-- What's Next Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What's Next?</h2>
+            <p class="text-gray-700 text-lg">
+                Now that you have a complete static website, you're ready to start learning **JavaScript**!
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>

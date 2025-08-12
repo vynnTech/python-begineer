@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>30-Day Python Learning Journey - Vynntech</title>
+    <!-- Use Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Use the Inter font and a subtle gradient background for a modern look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(to right top, #d1d5db, #d8dbe0, #e0e1e6, #e7e7ec, #eeeff1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- New Header Bar -->
+    <nav class="bg-white text-gray-900 p-4 rounded-xl shadow-lg flex justify-between items-center mb-8">
+        <div class="flex items-center space-x-2">
+            <!-- Vynntech Logo -->
+            <img src="https://my-portfolio-vynntechs-projects.vercel.app/assets/img/VynnTech_logo.png" onerror="this.onerror=null; this.src='data:image/jpeg;base64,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'" alt="Vynntech Logo" class="w-10 h-10 object-contain rounded-full shadow-md">
+            <a href="https://my-portfolio-vynntechs-projects.vercel.app/" class="text-xl font-bold">Vynntech</a>
+        </div>
+        <ul class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-md font-medium">
+            <li>
+                <!-- Updated class to make 'Python' look selected -->
+                <a href="index.html" class="text-blue-600 font-bold transition-colors duration-200">Python</a>
+            </li>
+           
+        </ul>
+    </nav>
+    
+    <div class="max-w-7xl mx-auto space-y-12">
+
+        <!-- Header Section with company and user details -->
+        <header class="text-center p-8 bg-white rounded-3xl shadow-xl">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-2">
+                Python 30-Day Learning Journey
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-4">
+                A personal project by <span class="font-semibold text-gray-800">Vinothkumar</span>
+                of <span class="font-semibold text-gray-800">Vynntech</span>
+            </p>
+            <p class="text-md md:text-lg text-gray-600 max-w-3xl mx-auto">
+                This is your personal hub to revisit all the topics we've covered, from Python basics to advanced web frameworks.
+                Click on any day to start learning!
+            </p>
+        </header>
+
+        <!-- Python Basics Section -->
+        <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Day 1-10: Python Fundamentals</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Links updated to match the new file naming convention (e.g., day_01_introduction.html) -->
+                <!-- Day 1 Card -->
+                <a href="day_1.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="1">
+                    <h3 class="text-xl font-bold text-gray-800">Day 1</h3>
+                    <p class="text-gray-600 mt-2">HTML Basics: Structure, Tags, and Elements.</p>
+                </a>
+                <!-- Day 2 Card -->
+                <a href="day_2.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="2">
+                    <h3 class="text-xl font-bold text-gray-800">Day 2</h3>
+                    <p class="text-gray-600 mt-2">More HTML — Forms, Tables, Semantic Tags.</p>
+                </a>
+                <!-- Day 3 Card -->
+                <a href="day_3.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="3">
+                    <h3 class="text-xl font-bold text-gray-800">Day 3</h3>
+                    <p class="text-gray-600 mt-2">CSS Basics — Selectors, Properties, Colors, Fonts.</p>
+                </a>
+                <!-- Day 4 Card -->
+                <a href="day_4.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="4">
+                    <h3 class="text-xl font-bold text-gray-800">Day 4</h3>
+                    <p class="text-gray-600 mt-2">CSS Box Model — Margin, Padding, Borders.</p>
+                </a>
+                <!-- Day 5 Card -->
+                <a href="day_5.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="5">
+                    <h3 class="text-xl font-bold text-gray-800">Day 5</h3>
+                    <p class="text-gray-600 mt-2">CSS Layout — Flexbox Basics.</p>
+                </a>
+                <!-- Day 6 Card -->
+                <a href="day_6.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="6">
+                    <h3 class="text-xl font-bold text-gray-800">Day 6</h3>
+                    <p class="text-gray-600 mt-2">CSS Layout — CSS Grid Basics.</p>
+                </a>
+                <!-- Day 7 Card -->
+                <a href="day_7.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="7">
+                    <h3 class="text-xl font-bold text-gray-800">Day 7</h3>
+                    <p class="text-gray-600 mt-2">Mini Project - A Static Webpage.</p>
+                </a>
+                <!-- Day 8 Card -->
+                <a href="day_8.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="8">
+                    <h3 class="text-xl font-bold text-gray-800">Day 8</h3>
+                    <p class="text-gray-600 mt-2">JavaScript Basics — Variables, Data Types, Operators.</p>
+                </a>
+                <!-- Day 9 Card -->
+                <a href="day_9.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="9">
+                    <h3 class="text-xl font-bold text-gray-800">Day 9</h3>
+                    <p class="text-gray-600 mt-2">JavaScript — Control Structures.</p>
+                </a>
+                <!-- Day 10 Card -->
+                <a href="day_10.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="10">
+                    <h3 class="text-xl font-bold text-gray-800">Day 10</h3>
+                    <p class="text-gray-600 mt-2">JavaScript — Functions, Events & DOM.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Advanced Python and Web Development Section -->
+        <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Day 11-20: Intermediate Python and Frontend</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Day 11 Card -->
+                <a href="day_11.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="11">
+                    <h3 class="text-xl font-bold text-gray-800">Day 11</h3>
+                    <p class="text-gray-600 mt-2">CSS Frameworks — Bootstrap Introduction.</p>
+                </a>
+                <!-- Day 12 Card -->
+                <a href="day_12.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="12">
+                    <h3 class="text-xl font-bold text-gray-800">Day 12</h3>
+                    <p class="text-gray-600 mt-2">Bootstrap — Utilities & Responsive Design.</p>
+                </a>
+                <!-- Day 13 Card -->
+                <a href="day_13.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="13">
+                    <h3 class="text-xl font-bold text-gray-800">Day 13</h3>
+                    <p class="text-gray-600 mt-2">JS + Bootstrap — Interactive UI.</p>
+                </a>
+                <!-- Day 14 Card -->
+                <a href="day_14.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="14">
+                    <h3 class="text-xl font-bold text-gray-800">Day 14</h3>
+                    <p class="text-gray-600 mt-2">Mini Project — Responsive Webpage.</p>
+                </a>
+                <!-- Day 15 Card -->
+                <a href="day_15.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="15">
+                    <h3 class="text-xl font-bold text-gray-800">Day 15</h3>
+                    <p class="text-gray-600 mt-2">Python Basics — Syntax, Variables, Data Types.</p>
+                </a>
+                <!-- Day 16 Card -->
+                <a href="day_16.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="16">
+                    <h3 class="text-xl font-bold text-gray-800">Day 16</h3>
+                    <p class="text-gray-600 mt-2">Python Control Flow — if/else and loops.</p>
+                </a>
+                <!-- Day 17 Card -->
+                <a href="day_17.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="17">
+                    <h3 class="text-xl font-bold text-gray-800">Day 17</h3>
+                    <p class="text-gray-600 mt-2">Python Functions and Modules.</p>
+                </a>
+                <!-- Day 18 Card -->
+                <a href="day_18.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="18">
+                    <h3 class="text-xl font-bold text-gray-800">Day 18</h3>
+                    <p class="text-gray-600 mt-2">Python Data Structures.</p>
+                </a>
+                <!-- Day 19 Card -->
+                <a href="day_19.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="19">
+                    <h3 class="text-xl font-bold text-gray-800">Day 19</h3>
+                    <p class="text-gray-600 mt-2">Python File and Exception Handling.</p>
+                </a>
+                <!-- Day 20 Card -->
+                <a href="day_20.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="20">
+                    <h3 class="text-xl font-bold text-gray-800">Day 20</h3>
+                    <p class="text-gray-600 mt-2">Python OOP — Classes and Objects.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Backend and Project Section -->
+        <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Day 21-30: Backend Development and Databases</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Day 21 Card -->
+                <a href="day_21.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="21">
+                    <h3 class="text-xl font-bold text-gray-800">Day 21</h3>
+                    <p class="text-gray-600 mt-2">Python Mini Project — Simple Contact Book.</p>
+                </a>
+                <!-- Day 22 Card -->
+                <a href="day_22.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="22">
+                    <h3 class="text-xl font-bold text-gray-800">Day 22</h3>
+                    <p class="text-gray-600 mt-2">FastAPI Basics — Setup, Routing, Path Parameters.</p>
+                </a>
+                <!-- Day 23 Card -->
+                <a href="day_23.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="23">
+                    <h3 class="text-xl font-bold text-gray-800">Day 23</h3>
+                    <p class="text-gray-600 mt-2">FastAPI — Request Body, Query Params, Response Models.</p>
+                </a>
+                <!-- Day 24 Card -->
+                <a href="day_24.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="24">
+                    <h3 class="text-xl font-bold text-gray-800">Day 24</h3>
+                    <p class="text-gray-600 mt-2">FastAPI — Simple CRUD Operations.</p>
+                </a>
+                <!-- Day 25 Card -->
+                <a href="day_25.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="25">
+                    <h3 class="text-xl font-bold text-gray-800">Day 25</h3>
+                    <p class="text-gray-600 mt-2">Django Basics — Project Setup and Models.</p>
+                </a>
+                <!-- Day 26 Card -->
+                <a href="day_26.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="26">
+                    <h3 class="text-xl font-bold text-gray-800">Day 26</h3>
+                    <p class="text-gray-600 mt-2">Django Views and Templates.</p>
+                </a>
+                <!-- Day 27 Card -->
+                <a href="day_27.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="27">
+                    <h3 class="text-xl font-bold text-gray-800">Day 27</h3>
+                    <p class="text-gray-600 mt-2">Django ORM (Object-Relational Mapper).</p>
+                </a>
+                <!-- Day 28 Card -->
+                <a href="day_28.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="28">
+                    <h3 class="text-xl font-bold text-gray-800">Day 28</h3>
+                    <p class="text-gray-600 mt-2">FastAPI Mini Project — Simple API.</p>
+                </a>
+                <!-- Day 29 Card -->
+                <a href="day_29.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="29">
+                    <h3 class="text-xl font-bold text-gray-800">Day 29</h3>
+                    <p class="text-gray-600 mt-2">Django ORM & SQLite.</p>
+                </a>
+                <!-- Day 30 Card -->
+                <a href="day_30.html" class="day-link block p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105" data-day="30">
+                    <h3 class="text-xl font-bold text-gray-800">Day 30</h3>
+                    <p class="text-gray-600 mt-2">Python and SQLite - Direct Database Interaction Bloc Design</p>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="text-center p-8 mt-12 bg-gray-800 text-gray-400 rounded-3xl shadow-xl">
+        <p>
+            &copy; 2024-2025 <span class="font-semibold text-white">Vynntech</span>. All Rights Reserved.
+        </p>
+        <p class="mt-2">
+            Designed and developed by <span class="font-semibold text-white">Vinothkumar</span>.
+        </p>
+    </footer>
+
+    <!-- Custom Message Box for Unauthorized Access -->
+    <div id="auth-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full text-center">
+            <h4 class="text-xl font-bold text-red-600 mb-4">Unauthorized Access</h4>
+            <p class="text-gray-700">You are not authorized to access this content.</p>
+            <button id="close-modal-btn" class="mt-6 px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get the modal and the close button
+            const authModal = document.getElementById('auth-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            // When user clicks on a day link, check day number
+            document.querySelectorAll('.day-link').forEach(link => {
+                link.addEventListener('click', function(event) {
+                    const day = parseInt(this.getAttribute('data-day'));
+                    if (day >= 3) {
+                        event.preventDefault(); // Stop navigation
+                        authModal.classList.remove('hidden'); // Show the custom modal
+                        authModal.classList.add('flex');
+                    }
+                });
+            });
+
+            // Close the modal when the OK button is clicked
+            closeModalBtn.addEventListener('click', () => {
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+            });
+        });
+    </script>
+</body>
+</html>

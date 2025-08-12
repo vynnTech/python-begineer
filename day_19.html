@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 19: Python File and Exception Handling Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-green-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 19: Python File and Exception Handling</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll learn how to interact with files on our computer and how to prevent our programs from crashing when things go wrong.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>How to **write** and **read** from text files.</li>
+                <li>Using `try`, `except`, `else`, and `finally` to handle errors.</li>
+                <li>Understanding common exceptions like `FileNotFoundError` and `ZeroDivisionError`.</li>
+                <li>Writing more robust and stable Python code.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these concepts. This script will create a file, write to it, read from it, and handle potential errors during a division operation.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 19 - File Handling and Exception Handling
+
+# This code demonstrates how to work with files and handle potential errors.
+
+# --- Code Example ---
+
+# File handling - Writing to a file
+# The 'with open(...)' statement is a best practice. It ensures the file is
+# automatically closed after we're done with it, even if an error occurs.
+# The "w" mode opens the file for writing, creating it if it doesn't exist.
+try:
+    with open("example.txt", "w") as file:
+        file.write("Hello, this is a sample text file.\n")
+        file.write("Writing multiple lines to a file.\n")
+    print("File written successfully.")
+except IOError as e:
+    print(f"Error writing file: {e}")
+
+# File handling - Reading from a file
+# The "r" mode opens the file for reading.
+try:
+    with open("example.txt", "r") as file:
+        content = file.read()
+    print("\nFile content:")
+    print(content)
+except FileNotFoundError:
+    print("File not found.")
+except IOError as e:
+    print(f"Error reading file: {e}")
+
+# Exception handling example
+# This function demonstrates how to handle a potential ZeroDivisionError.
+def divide(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero!")
+        return None
+    else:
+        # The 'else' block only runs if the 'try' block succeeds.
+        return result
+    finally:
+        # The 'finally' block always runs, whether there was an error or not.
+        print("Execution of divide function is complete.")
+
+# Demonstrate the function with valid input
+print(f"\nResult of divide(10, 2): {divide(10, 2)}")
+
+# Demonstrate the function with invalid input (division by zero)
+print(f"\nResult of divide(10, 0): {divide(10, 0)}")
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-green-600 hover:underline">Python File I/O Documentation</a></li>
+                <li><a href="#" class="text-green-600 hover:underline">Python Exceptions Documentation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

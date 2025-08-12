@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 21: Python Mini Project - Simple Contact Book Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-purple-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 21: Python Mini Project — Simple Contact Book</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll put our Python skills to the test by creating a simple command-line **contact book application**. This project brings together everything we've learned about functions, dictionaries, and control flow.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Using **functions** to organize different parts of the program (add, show, search).</li>
+                <li>Leveraging a **dictionary** to store contact information efficiently.</li>
+                <li>Implementing a **while loop** to create a menu-driven interface.</li>
+                <li>Combining `if/elif/else` statements for decision-making.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the complete Python code for our mini-project. You can run this script to interact with the contact book directly from your command line.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 21 - Mini Project: Simple Contact Book
+
+# This is a mini-project that combines functions, dictionaries, and loops to create a basic contact management application.
+
+# --- Code Example ---
+
+# The global dictionary to store contacts.
+# Keys are contact names (strings), and values are phone numbers (strings).
+contacts = {}
+
+def add_contact(name, phone):
+    """Adds a new contact to the dictionary."""
+    contacts[name] = phone
+    print(f"Contact added: {name} -> {phone}")
+
+def show_contacts():
+    """Prints all contacts currently stored in the dictionary."""
+    if not contacts:
+        print("No contacts found.")
+        return
+    print("Contacts List:")
+    for name, phone in contacts.items():
+        print(f"{name}: {phone}")
+
+def search_contact(name):
+    """Searches for a contact by name and prints their phone number if found."""
+    if name in contacts:
+        print(f"{name}'s phone number: {contacts[name]}")
+    else:
+        print(f"Contact '{name}' not found.")
+
+def main():
+    """The main function that runs the contact book application menu."""
+    while True:
+        print("\nContact Book Menu:")
+        print("1. Add Contact")
+        print("2. Show Contacts")
+        print("3. Search Contact")
+        print("4. Exit")
+
+        choice = input("Enter your choice (1-4): ")
+
+        if choice == '1':
+            name = input("Enter contact name: ")
+            phone = input("Enter phone number: ")
+            add_contact(name, phone)
+        elif choice == '2':
+            show_contacts()
+        elif choice == '3':
+            name = input("Enter name to search: ")
+            search_contact(name)
+        elif choice == '4':
+            print("Exiting Contact Book. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+# The standard entry point for a Python script.
+if __name__ == "__main__":
+    main()
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-purple-600 hover:underline">Python Dictionaries Documentation</a></li>
+                <li><a href="#" class="text-purple-600 hover:underline">Python Functions Documentation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

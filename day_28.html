@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 28: FastAPI Mini Project - Simple API Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-cyan-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 28: FastAPI Mini Project — Simple API</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll build a more comprehensive project using FastAPI. This mini-project will be a simple API with basic CRUD operations to manage a list of items, combining the concepts we've learned in the last few days.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Creating a complete **FastAPI application**.</li>
+                <li>Managing data with **in-memory storage** (a list of Pydantic models).</li>
+                <li>Implementing **GET** and **POST** methods to retrieve and add data.</li>
+                <li>Using **Pydantic models** for both request and response data validation.</li>
+                <li>Adding tags to organize routes in the generated documentation.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the code for a simple but complete API. You can save this as `main.py` and run it using `uvicorn main:app --reload`.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: main.py
+# Day 28 - FastAPI Mini Project: Simple API
+
+# This code creates a complete FastAPI application with two main endpoints.
+
+# --- Code Example ---
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import List
+
+# Create the FastAPI app instance with a title, description, and version.
+app = FastAPI(title="Day 28 API", description="Mini Project using FastAPI", version="1.0.0")
+
+# In-memory storage. This list will act as our temporary database.
+fake_db = []
+
+# Pydantic model for an item. This model is used for data validation
+# and to define the structure of our API requests and responses.
+class Item(BaseModel):
+    id: int
+    name: str
+    description: str | None = None
+    price: float
+
+# --- API Routes ---
+
+# Root endpoint
+# The `tags` parameter helps to categorize the routes in the auto-generated documentation.
+@app.get("/", tags=["Root"])
+def read_root():
+    return {"message": "Welcome to Day 28 FastAPI project!"}
+
+# Get all items
+# The `response_model` ensures the output matches the `List[Item]` structure.
+@app.get("/items", response_model=List[Item], tags=["Items"])
+def get_items():
+    return fake_db
+
+# Add a new item
+# The `POST` method is used to create new data. FastAPI automatically
+# validates the incoming request body against the `Item` Pydantic model.
+@app.post("/items", response_model=Item, tags=["Items"])
+def add_item(item: Item):
+    fake_db.append(item)
+    return item
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-cyan-600 hover:underline">FastAPI - Tutorial</a></li>
+                <li><a href="#" class="text-cyan-600 hover:underline">Pydantic - Data Validation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

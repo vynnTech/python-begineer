@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 30: Python and SQLite - Direct Database Interaction Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-violet-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 30: Python and SQLite — Direct Database Interaction</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll take a break from frameworks and go back to basics by learning how to perform **CRUD (Create, Read, Update, Delete)** operations on a database directly using Python's `sqlite3` module. This gives you a deeper understanding of how data is managed without a framework's abstraction.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Connecting to a SQLite database and creating a cursor.</li>
+                <li>Executing raw SQL queries to create a table.</li>
+                <li>Inserting, updating, and deleting records.</li>
+                <li>Retrieving and displaying data from a table.</li>
+                <li>Building a simple command-line interface to manage data.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is a self-contained Python script that provides a simple command-line interface to manage a `products` table in a SQLite database. Save this code as `app.py` and run it from your terminal using the command: <code class="bg-gray-200 text-gray-800 px-1 py-0.5 rounded">python app.py</code>.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: app.py
+# Day 30 - Python and SQLite: Direct Database Interaction
+
+import sqlite3
+
+# --- Step 1: Connect to SQLite (creates DB file if it doesn't exist) ---
+conn = sqlite3.connect('products.db')
+cursor = conn.cursor()
+
+# --- Step 2: Create table ---
+def create_table():
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        price REAL NOT NULL,
+        quantity INTEGER NOT NULL
+    )
+    ''')
+    conn.commit()
+    print("✅ Table 'products' is ready.\n")
+
+
+# --- Step 3: Insert a product ---
+def insert_product():
+    name = input("Enter product name: ")
+    price = float(input("Enter price: "))
+    quantity = int(input("Enter quantity: "))
+
+    cursor.execute("INSERT INTO products (name, price, quantity) VALUES (?, ?, ?)", (name, price, quantity))
+    conn.commit()
+    print(f"✅ Product '{name}' inserted.\n")
+
+
+# --- Step 4: View all products ---
+def view_products():
+    cursor.execute("SELECT * FROM products")
+    rows = cursor.fetchall()
+
+    print("\n📦 Products:")
+    if not rows:
+        print("No products found.\n")
+    for row in rows:
+        print(f"ID: {row[0]} | Name: {row[1]} | Price: ₹{row[2]} | Qty: {row[3]}")
+    print("")
+
+
+# --- Step 5: Update a product ---
+def update_product():
+    view_products()
+    prod_id = int(input("Enter product ID to update: "))
+    new_price = float(input("Enter new price: "))
+
+    cursor.execute("UPDATE products SET price = ? WHERE id = ?", (new_price, prod_id))
+    conn.commit()
+    print(f"✅ Product ID {prod_id} updated.\n")
+
+
+# --- Step 6: Delete a product ---
+def delete_product():
+    view_products()
+    prod_id = int(input("Enter product ID to delete: "))
+
+    cursor.execute("DELETE FROM products WHERE id = ?", (prod_id,))
+    conn.commit()
+    print(f"🗑️ Product ID {prod_id} deleted.\n")
+
+
+# --- Step 7: Main Menu ---
+def main():
+    create_table()
+    while True:
+        print("=== Product Manager ===")
+        print("1. View Products")
+        print("2. Add Product")
+        print("3. Update Product")
+        print("4. Delete Product")
+        print("5. Exit")
+        choice = input("Select an option: ")
+
+        if choice == '1':
+            view_products()
+        elif choice == '2':
+            insert_product()
+        elif choice == '3':
+            update_product()
+        elif choice == '4':
+            delete_product()
+        elif choice == '5':
+            break
+        else:
+            print("❌ Invalid choice, try again.\n")
+
+    conn.close()
+    print("📦 Exiting Product Manager. Goodbye!")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-violet-600 hover:underline">Python sqlite3 Documentation</a></li>
+                <li><a href="#" class="text-violet-600 hover:underline">SQL Tutorial</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 17: Python Functions and Modules Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-indigo-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 17: Python Functions and Modules</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll learn about **functions** to organize our code and **modules** to reuse existing code written by others.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>How to define and call your own **functions**.</li>
+                <li>Using function parameters and return values.</li>
+                <li>Setting **default parameters** for functions.</li>
+                <li>How to **import and use modules** from Python's standard library.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these concepts. You can run this code to see how functions help make your code cleaner and how modules give you access to powerful tools.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 17 - Python Functions and Modules
+
+# This code demonstrates how to define and use functions and how to import and use modules.
+
+# --- Code Example ---
+
+# Function definition
+# A function is a reusable block of code that only runs when it is called.
+def greet(name):
+    """Function to greet a person"""
+    print(f"Hello, {name}!")
+
+# Calling a function
+# This executes the code inside the 'greet' function.
+greet("Vinoth")
+
+# Function with return value
+# This function calculates a sum and returns the result.
+def add(a, b):
+    return a + b
+
+result = add(5, 7)
+print("Sum:", result)
+
+# Function with default parameter
+# The 'exponent' parameter has a default value of 2, so it's optional.
+def power(base, exponent=2):
+    return base ** exponent
+
+print("Power (3^2):", power(3))
+print("Power (2^3):", power(2, 3))
+
+# Importing a module (math)
+# A module is a file containing Python code. We can import it to use its functions.
+import math
+
+print("Square root of 16:", math.sqrt(16))
+
+# Using functions from a module
+print("Cosine of 0:", math.cos(0))
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-indigo-600 hover:underline">Python Functions Documentation</a></li>
+                <li><a href="#" class="text-indigo-600 hover:underline">Python Modules Documentation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 24: FastAPI - Simple CRUD Operations Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-rose-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 24: FastAPI — Simple CRUD Operations</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll create a complete, albeit simple, API that can manage a collection of items. This involves learning about **CRUD (Create, Read, Update, Delete)** operations.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>How to implement **Create**, **Read**, **Update**, and **Delete** endpoints.</li>
+                <li>Using **in-memory storage** (a dictionary) to simulate a database.</li>
+                <li>Raising **HTTPExceptions** to handle errors gracefully, such as when an item is not found.</li>
+                <li>Combining path parameters and request bodies in a single endpoint.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code for a complete CRUD API. Each endpoint corresponds to one of the four main operations.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 24 - FastAPI: Simple CRUD Operations
+
+# This code demonstrates how to create a simple CRUD (Create, Read, Update, Delete) API.
+
+# --- Code Example ---
+
+# Import necessary classes. HTTPException is used for returning HTTP status codes and error messages.
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI()
+
+# Pydantic model for an item
+class Item(BaseModel):
+    name: str
+    description: str | None = None
+    price: float
+    tax: float | None = None
+
+# In-memory "database" using a Python dictionary.
+# This will store our items by their integer ID.
+items_db = {}
+
+# Create - Add a new item
+# The `POST` method is used for creating new resources.
+@app.post("/items/{item_id}")
+def create_item(item_id: int, item: Item):
+    if item_id in items_db:
+        # Raise an exception with a specific status code and detail message if the item already exists.
+        raise HTTPException(status_code=400, detail="Item already exists")
+    items_db[item_id] = item
+    return {"message": "Item created", "item": item}
+
+# Read - Get item by ID
+# The `GET` method is used for retrieving a resource.
+@app.get("/items/{item_id}")
+def read_item(item_id: int):
+    if item_id not in items_db:
+        # Raise a 404 Not Found exception if the item is not in our "database".
+        raise HTTPException(status_code=404, detail="Item not found")
+    return items_db[item_id]
+
+# Update - Modify an existing item
+# The `PUT` method is used for updating an existing resource.
+@app.put("/items/{item_id}")
+def update_item(item_id: int, item: Item):
+    if item_id not in items_db:
+        raise HTTPException(status_code=404, detail="Item not found")
+    items_db[item_id] = item  # Replace the existing item with the new one.
+    return {"message": "Item updated", "item": item}
+
+# Delete - Remove an item
+# The `DELETE` method is used for deleting a resource.
+@app.delete("/items/{item_id}")
+def delete_item(item_id: int):
+    if item_id not in items_db:
+        raise HTTPException(status_code=404, detail="Item not found")
+    del items_db[item_id]
+    return {"message": "Item deleted"}
+```</pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-rose-600 hover:underline">FastAPI - CRUD Operations</a></li>
+                <li><a href="#" class="text-rose-600 hover:underline">HTTP Status Codes Explained</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 4: CSS Box Model Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-orange-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 4: CSS Box Model — Margin, Padding, Borders</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll dive into one of the most fundamental concepts in CSS: the Box Model. You'll learn how every HTML element is treated as a box and how to control its spacing and size.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>What the CSS Box Model is</li>
+                <li>How to use `margin` to create space outside an element</li>
+                <li>How to use `padding` to create space inside an element</li>
+                <li>Adding `borders` to outline a box</li>
+                <li>Understanding the `box-sizing` property</li>
+            </ul>
+        </div>
+
+        <!-- The CSS Box Model Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">The CSS Box Model</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                The CSS Box Model is a conceptual box that wraps around every HTML element. It consists of the **content**, **padding**, **border**, and **margin**.
+            </p>
+            <div class="flex justify-center p-4">
+                <img src="https://placehold.co/400x250/d1d5db/4b5563?text=CSS+Box+Model" alt="Diagram of the CSS Box Model showing content, padding, border, and margin." class="rounded-lg shadow-md">
+            </div>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg mt-4">
+                <li>**Content:** The actual content of the element (e.g., text, images).</li>
+                <li>**Padding:** The space between the content and the border.</li>
+                <li>**Border:** The line that surrounds the padding and content.</li>
+                <li>**Margin:** The space outside the border, separating the element from other elements.</li>
+            </ul>
+        </div>
+
+        <!-- Margin vs. Padding Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Margin vs. Padding</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                It's easy to get `margin` and `padding` confused. Here's a simple way to remember:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-amber-50 p-6 rounded-lg border-2 border-amber-200">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Padding</h3>
+                    <p class="text-gray-700">Padding is **inside** the border. It's the space between the content and the border of the box itself. It makes the element look less cramped.</p>
+                </div>
+                <div class="bg-amber-50 p-6 rounded-lg border-2 border-amber-200">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Margin</h3>
+                    <p class="text-gray-700">Margin is **outside** the border. It's the space between the element and its neighbors. It pushes other elements away.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Try It Yourself: Example Page Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: Example Page</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Here is a simple example that demonstrates the Box Model in action.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .box {
+      width: 300px;
+      background-color: #fca5a5;
+      border: 5px solid #ef4444;
+      padding: 20px;
+      margin: 30px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="box"&gt;
+    &lt;p&gt;This is a box! It has a red border, padding around its content, and margin that pushes it away from the edge of the page.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-orange-600 hover:underline">MDN Web Docs - The Box Model</a></li>
+                <li><a href="#" class="text-orange-600 hover:underline">CSS Tricks - Box Model</a></li>
+                <li><a href="#" class="text-orange-600 hover:underline">W3Schools - The Box Model</a></li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

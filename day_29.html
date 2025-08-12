@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 29: Django ORM & SQLite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-width for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-orange-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 29: Django ORM & SQLite Basics</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we will explore the powerful **Django ORM (Object-Relational Mapper)**, which allows you to interact with your database using Python code instead of raw SQL. We'll set up a simple Django project that uses the default **SQLite** database.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Understanding the role of an ORM in web development.</li>
+                <li>Setting up a basic Django project with an app.</li>
+                <li>Using Django's built-in commands for migrations and running the server.</li>
+                <li>Creating an admin user to manage your database.</li>
+            </ul>
+        </div>
+
+        <!-- Django ORM and Database Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Django ORM and Working with a Database</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                The Django ORM is a core feature that abstracts away the complexity of database queries. Instead of writing SQL, you define Python classes called models, and the ORM handles all the interactions with your database.
+            </p>
+            
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 1: Set up your Django project and app</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Before we can work with the ORM, we need to set up the foundation of our project. These commands will get you started with a new Django project and an app.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: Terminal
+# Install Django (if not installed)
+pip install django
+
+# Create a new Django project
+django-admin startproject myproject
+
+# Navigate into the project directory
+cd myproject
+
+# Create a new app inside the project
+python manage.py startapp myapp
+
+# Apply initial migrations to set up the database
+python manage.py makemigrations
+python manage.py migrate
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 2: Create a Superuser</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                This command creates an administrative user for your Django project. This user will have full access to the admin interface.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: Terminal
+python manage.py createsuperuser
+
+# Follow the prompts to create your superuser.
+# Example:
+# Email address: admin@example.com
+# Password: admin
+# Password (again): admin
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 3: Run the Development Server</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                This command starts the local development server, making your project accessible in a web browser.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: Terminal
+python manage.py runserver
+</code></pre>
+            
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 4: View Your Page</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Open a web browser and navigate to the provided URL.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: Web Browser
+http://127.0.0.1:8000/
+</code></pre>
+        </div>
+
+        <!-- Django CRUD Views Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">CRUD Operations with Django Views</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                The following Python code for a <code>views.py</code> file demonstrates how to create **CRUD** (Create, Read, Update, Delete) views using Django's ORM and forms. These functions will handle the logic for displaying a list of products, creating a new one, editing an existing one, and deleting a product.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myapp/views.py
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Product
+from .forms import ProductForm
+
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, 'product_list.html', {'products': products})
+
+def product_create(request):
+    form = ProductForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        return redirect('product_list')
+    return render(request, 'product_form.html', {'form': form})
+
+def product_update(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    form = ProductForm(request.POST or None, instance=product)
+    if form.is_valid():
+        form.save()
+        return redirect('product_list')
+    return render(request, 'product_form.html', {'form': form})
+
+def product_delete(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    if request.method == 'POST':
+        product.delete()
+        return redirect('product_list')
+    return render(request, 'product_confirm_delete.html', {'product': product})
+</code></pre>
+        </div>
+        
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-orange-600 hover:underline">Official Django Documentation</a></li>
+                <li><a href="#" class="text-orange-600 hover:underline">Django Model Field Reference</a></li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

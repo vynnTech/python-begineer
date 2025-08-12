@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 23: FastAPI - Request Body, Query Params, Response Models Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-violet-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 23: FastAPI — Request Body, Query Params, Response Models</h1>
+            <p class="text-gray-600 text-lg">
+                Building on our first look at FastAPI, today we'll learn how to handle more complex API interactions, including processing data from a **request body** and using **query parameters** to filter requests.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Using **Pydantic** to define a data model for the request body.</li>
+                <li>How to use **query parameters** to make flexible API searches.</li>
+                <li>Defining custom `response_model` to control the output of your endpoints.</li>
+                <li>The difference between path parameters, query parameters, and a request body.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these advanced FastAPI features. This script includes an endpoint for creating a new item using a request body, a search endpoint with query parameters, and a custom response model.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 23 - FastAPI: Request Body, Query Params, Response Models
+
+# This code explores more advanced FastAPI features for building robust APIs.
+
+# --- Code Example ---
+
+# Import necessary classes from FastAPI and Pydantic.
+from fastapi import FastAPI, Query
+from pydantic import BaseModel
+
+app = FastAPI()
+
+# Define a Pydantic model for request and response data.
+# This model provides data validation, serialization, and documentation automatically.
+class Item(BaseModel):
+    name: str
+    description: str | None = None  # Optional field
+    price: float
+    tax: float | None = None        # Optional field
+
+# Endpoint with a request body
+# FastAPI will automatically parse the incoming JSON and validate it against the 'Item' model.
+@app.post("/items/")
+def create_item(item: Item):
+    total_price = item.price + (item.tax or 0)
+    return {"item_name": item.name, "total_price": total_price}
+
+# Endpoint with query parameters
+# The `Query(...)` function allows us to define validation rules for query parameters.
+# `...` means the parameter is required.
+@app.get("/search/")
+def search_items(q: str = Query(..., min_length=3, max_length=50), limit: int = 10):
+    return {"query": q, "limit": limit}
+
+# Custom response model example
+# The `response_model=Item` argument ensures that the returned data is serialized
+# to match the structure of the 'Item' Pydantic model.
+@app.get("/items/{item_id}", response_model=Item)
+def read_item(item_id: int):
+    # This is a simulated data fetch. In a real application, you would
+    # get this data from a database.
+    return Item(name="Sample Item", description="A sample item for demonstration", price=15.5, tax=1.5)
+```</pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-violet-600 hover:underline">FastAPI - Request Body</a></li>
+                <li><a href="#" class="text-violet-600 hover:underline">FastAPI - Query Parameters</a></li>
+                <li><a href="#" class="text-violet-600 hover:underline">Pydantic Documentation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

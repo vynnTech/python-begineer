@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 22: FastAPI Basics - Setup, Routing, Path Parameters Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-sky-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 22: FastAPI Basics — Setup, Routing, Path Parameters</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll shift gears to learn how to build web APIs using **FastAPI**. We'll cover the fundamental concepts of setting up an application, defining routes, and using path parameters.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>How to initialize a **FastAPI** application.</li>
+                <li>Using the `@app.get()` decorator to define a simple **route**.</li>
+                <li>Passing data to your routes using **path parameters**.</li>
+                <li>Understanding the role of type hints for automatic validation.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these core FastAPI concepts. This script sets up a basic API with three endpoints to handle different requests.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 22 - FastAPI Basics: Setup, Routing, Path Parameters
+
+# This code demonstrates the foundational elements of a FastAPI application.
+
+# --- Code Example ---
+
+# First, import the FastAPI class.
+from fastapi import FastAPI
+
+# Create a FastAPI instance. This is the main object for your application.
+app = FastAPI()
+
+# Root endpoint
+# The @app.get("/") decorator registers a function to handle GET requests
+# to the root URL (e.g., http://127.0.0.1:8000/).
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to FastAPI!"}
+
+# Simple route with a path parameter
+# The `{item_id}` in the URL is a path parameter.
+# FastAPI automatically handles the type conversion from the URL string to an integer.
+@app.get("/items/{item_id}")
+def read_item(item_id: int):
+    return {"item_id": item_id, "description": f"Details of item {item_id}"}
+
+# Another route with multiple path parameters
+# This example shows how to use multiple parameters in a single route.
+@app.get("/users/{user_id}/orders/{order_id}")
+def read_user_order(user_id: int, order_id: int):
+    return {"user_id": user_id, "order_id": order_id, "status": "Processing"}
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-sky-600 hover:underline">FastAPI Official Documentation</a></li>
+                <li><a href="#" class="text-sky-600 hover:underline">FastAPI Tutorial - First Steps</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

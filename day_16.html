@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 16: Python Control Flow - if/else and loops Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-orange-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 16: Python Control Flow — if/else and loops</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll learn how to make our Python code smarter by controlling the **flow of execution**. This means telling the program to make decisions and repeat tasks.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Using `if`, `elif`, and `else` statements for conditional logic.</li>
+                <li>Creating `while` loops to execute code while a condition is true.</li>
+                <li>Using `for` loops to iterate over data, such as a list or a range of numbers.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these concepts. You can run this code to see how Python handles different conditions and loops.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 16 - Python Control Flow: if/else and loops
+
+# This code demonstrates how to use conditional statements and loops
+# to control the flow of a program.
+
+# --- Code Example ---
+
+# If/else example
+# This checks a condition (is age >= 18?) and executes a block of code based on the result.
+age = 20
+
+if age >= 18:
+    print("You are an adult.")
+else:
+    print("You are a minor.")
+
+# If/elif/else example
+# This checks multiple conditions in sequence to determine a grade.
+score = 75
+
+if score >= 90:
+    print("Grade: A")
+elif score >= 75:
+    print("Grade: B")
+elif score >= 60:
+    print("Grade: C")
+else:
+    print("Grade: F")
+
+# While loop example
+# This loop continues to execute as long as the condition (count <= 5) is true.
+count = 1
+while count <= 5:
+    print("Count is:", count)
+    count += 1
+
+# For loop example: iterate over a list
+# This loop iterates through each item in the 'fruits' list.
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print("Fruit:", fruit)
+
+# For loop with range
+# This loop iterates a specific number of times (from 0 up to, but not including, 3).
+for i in range(3):
+    print("Iteration:", i)
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-orange-600 hover:underline">Python "if" Statements Documentation</a></li>
+                <li><a href="#" class="text-orange-600 hover:underline">Python "for" Loops Documentation</a></li>
+                <li><a href="#" class="text-orange-600 hover:underline">Python "while" Loops Documentation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 26: Django Views and Templates Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-green-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 26: Django Views and Templates</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll connect our Django models to the front end by creating **views** and **templates**, allowing us to display data from our database in a web browser.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Creating a Django **view** to handle web requests.</li>
+                <li>Passing data from a view to a **template**.</li>
+                <li>Defining **URL routes** to link URLs to views.</li>
+                <li>Using Django's template language to display dynamic content.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below are the key code snippets you'll need to create a view and a template, following the file structure you provided.
+            </p>
+            
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 1: Edit `myapp/views.py`</h3>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myapp/views.py
+from django.shortcuts import render
+from .models import Product  # Import the Product model we created in Day 25
+
+def home_view(request):
+    # Retrieve all products from the database
+    products = Product.objects.all()
+    # Pass the products to the template context
+    context = {'products': products}
+    # Render the home.html template with the context data
+    return render(request, 'home.html', context)
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 2: Create `myapp/urls.py`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                This file is not created by default. You need to create it and define a URL pattern to route requests to your `home_view`.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myapp/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # Map the root URL ("") to the home_view function
+    path('', views.home_view, name='home'),
+]
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 3: Update `myproject/urls.py`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                You need to include the new `myapp/urls.py` file in your main project's URL configuration.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code># File: myproject/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    # Include the URLs from your app
+    path('', include('myapp.urls')),
+]
+</code></pre>
+
+            <h3 class="text-2xl font-semibold text-gray-800 mt-6 mb-2">Step 4: Create the template `myapp/templates/home.html`</h3>
+            <p class="text-gray-700 text-lg mb-4">
+                Create a `templates` folder inside your `myapp` directory and a `home.html` file inside of it. This is where you'll write the HTML to display your data.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code><!-- File: myapp/templates/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        h1 { color: #2C3E50; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 0.5rem; border-bottom: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Our Products</h1>
+    <ul>
+        <!-- This loop iterates over the 'products' data passed from the view -->
+        {% for product in products %}
+        <li>{{ product.name }} - ${{ product.price }}</li>
+        {% empty %}
+        <li>No products found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-green-600 hover:underline">Django Views Documentation</a></li>
+                <li><a href="#" class="text-green-600 hover:underline">Django Template Language</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

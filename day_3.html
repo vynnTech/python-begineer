@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3: CSS Basics Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-emerald-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 3: CSS Basics — Selectors, Properties, Colors, Fonts</h1>
+            <p class="text-gray-600 text-lg">
+                This page introduces the foundational concepts of CSS, covering how to target HTML elements with selectors and apply properties to control colors, fonts, and more.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Using different types of CSS selectors</li>
+                <li>Applying common properties for styling</li>
+                <li>Controlling colors, backgrounds, and text fonts</li>
+                <li>Understanding the difference between inline, internal, and external CSS</li>
+            </ul>
+        </div>
+
+        <!-- CSS Selectors Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">CSS Selectors</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Selectors are patterns that match HTML elements. They tell the browser which elements to apply a style to.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Selector</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Example</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Element</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>body</code>, <code>p</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Targets all instances of a specific HTML tag.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Class</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>.highlight</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Targets elements with a specific class attribute.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">ID</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>#main-title</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Targets a single element with a specific ID.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Descendant</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>article p</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Targets elements that are descendants of another element.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Pseudo-class</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>a:hover</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Targets elements in a specific state, like when a user hovers over a link.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- CSS Properties Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">CSS Properties, Colors, and Fonts</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Once a selector has targeted an element, you can apply properties to change its appearance.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Property</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>color</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sets the color of the text.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>background-color</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sets the background color of an element.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>font-family</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Specifies the font for text.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>font-size</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Controls the size of the text.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>font-weight</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sets how thick or thin characters in text should be.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: Example Page</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Here is a simple example page with the CSS rules applied.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+    .highlight {
+      color: #e91e63;
+      font-weight: bold;
+    }
+    #main-title {
+      font-size: 2.5rem;
+    }
+    a:hover {
+      color: #2196f3;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="main-title"&gt;CSS Basics&lt;/h1&gt;
+  &lt;p&gt;This paragraph demonstrates the use of &lt;span class="highlight"&gt;CSS selectors&lt;/span&gt; and properties.&lt;/p&gt;
+  &lt;a href="#"&gt;Hover over me!&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-emerald-600 hover:underline">MDN Web Docs - CSS</a></li>
+                <li><a href="#" class="text-emerald-600 hover:underline">CSS-Tricks - A Complete Guide to Flexbox</a></li>
+                <li><a href="#" class="text-emerald-600 hover:underline">FreeCodeCamp - CSS Tutorials</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

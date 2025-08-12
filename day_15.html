@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 15: Python Basics - Syntax, Variables, Data Types Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-purple-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 15: Python Basics — Syntax, Variables, Data Types</h1>
+            <p class="text-gray-600 text-lg">
+                Welcome to a new journey! Today we'll shift gears from web development to **Python**. We'll start with the absolute basics: understanding variables and fundamental data types.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>How to declare and assign **variables** in Python.</li>
+                <li>The four main **data types**: strings, integers, floats, and booleans.</li>
+                <li>Using the `print()` function to display output.</li>
+                <li>Performing simple arithmetic and using formatted strings (f-strings).</li>
+                <li>Checking the data type of a variable using `type()`.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these concepts. You can run this code to see how Python handles different types of data and performs basic operations.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 15 - Python Basics: Syntax, Variables, Data Types
+
+# We'll start our journey into Python by learning about its fundamental building blocks: variables and data types.
+# This code demonstrates how to declare variables, understand different data types, and perform basic operations.
+
+# --- What You'll Learn ---
+# 1. How to declare and assign variables in Python.
+# 2. The four main data types: strings, integers, floats, and booleans.
+# 3. How to use the `print()` function to display output.
+# 4. Performing basic arithmetic and using f-strings for formatted output.
+# 5. Checking the data type of a variable using `type()`.
+
+# --- Code Example ---
+# Variables and data types
+name = "Vinoth"               # string: a sequence of characters
+age = 25                      # integer: a whole number
+height = 5.9                  # float: a number with a decimal point
+is_student = True             # boolean: a value that is either True or False
+
+# Printing variables using the basic print() function
+print("Name:", name)
+print("Age:", age)
+print("Height:", height)
+print("Is Student:", is_student)
+
+# Basic operations
+sum_val = age + 5
+height_in_cm = height * 30.48   # converting feet to cm
+
+# Printing with f-strings for dynamic, readable output
+print(f"In 5 years, {name} will be {sum_val} years old.")
+print(f"{name}'s height in cm is approximately {height_in_cm:.2f} cm.")
+
+# Data type checking
+print("Type of 'age':", type(age))
+print("Type of 'name':", type(name))
+print("Type of 'is_student':", type(is_student))
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-purple-600 hover:underline">Official Python Documentation</a></li>
+                <li><a href="#" class="text-purple-600 hover:underline">Python for Beginners</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

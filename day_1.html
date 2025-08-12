@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Basics Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-width for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-indigo-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 1 - HTML Basics: Structure, Tags, and Elements</h1>
+            <p class="text-gray-600 text-lg">
+                This page introduces you to the basics of HTML, covering its structure, common tags, and how to write and view a simple HTML page. By the end, you will have a foundational understanding of HTML and the resources to further your learning.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>What HTML is and how it works</li>
+                <li>Basic structure of an HTML document</li>
+                <li>Common tags and their uses</li>
+                <li>Writing and viewing a simple HTML page</li>
+            </ul>
+        </div>
+
+        <!-- Basic Structure Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Basic Structure of an HTML Document</h2>
+            <p class="text-gray-700 text-lg mb-4">Every HTML document starts with a structure like this:</p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Content goes here --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <h3 class="text-xl font-bold text-gray-800 mt-6 mb-2">Explanation of Parts:</h3>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><code>&lt;!DOCTYPE html&gt;</code>: Declares the document type (HTML5)</li>
+                <li><code>&lt;html&gt;</code>: Root element</li>
+                <li><code>&lt;head&gt;</code>: Meta information, title, links, etc.</li>
+                <li><code>&lt;body&gt;</code>: Main content shown on the page</li>
+            </ul>
+        </div>
+
+        <!-- Common HTML Tags Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Common HTML Tags</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tag</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Headings (from largest to smallest)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;p&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Paragraph</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Unordered / ordered list</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;li&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">List item</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;a href=""&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hyperlink</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;img src=""&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Image</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;code&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Inline code</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><code>&lt;footer&gt;</code></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Footer section</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Example Page Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: Example Page</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Here is an example of a simple HTML page using some of the tags you just learned.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base"><code>&lt;h1&gt;Welcome to My Webpage&lt;/h1&gt;
+&lt;p&gt;About Me&lt;/p&gt;
+&lt;p&gt;I am learning HTML basics!&lt;/p&gt;</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-indigo-600 hover:underline">MDN Web Docs - HTML</a></li>
+                <li><a href="#" class="text-indigo-600 hover:underline">HTML Reference (W3Schools)</a></li>
+                <li><a href="#" class="text-indigo-600 hover:underline">FreeCodeCamp - Responsive Web Design Course</a></li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

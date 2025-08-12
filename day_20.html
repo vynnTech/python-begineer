@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 20: Python OOP - Classes and Objects Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-cyan-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 20: Python OOP — Classes and Objects</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll dive into **Object-Oriented Programming (OOP)**, a powerful programming paradigm that allows us to structure our code around "objects" that contain both data and functions.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>What a **class** is and how to define one.</li>
+                <li>Creating **objects** (instances) from a class.</li>
+                <li>Understanding the `__init__` (constructor) method.</li>
+                <li>Adding **methods** (functions) to a class.</li>
+                <li>Using `self` to refer to the current object.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these OOP concepts. This script defines a `Person` class, creates a couple of objects, and then uses the methods defined within the class.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 20 - Python OOP: Classes and Objects
+
+# This code demonstrates the fundamentals of Object-Oriented Programming (OOP) in Python.
+
+# --- Code Example ---
+
+# Define a class named 'Person'
+# A class is a blueprint for creating objects.
+class Person:
+    # The constructor method '__init__' is automatically called when a new object is created.
+    # 'self' refers to the instance of the object being created.
+    def __init__(self, name, age):
+        self.name = name  # This is an instance variable specific to each object.
+        self.age = age
+
+    # A method is a function that belongs to a class.
+    # This method displays the information for a specific person object.
+    def display(self):
+        print(f"Name: {self.name}, Age: {self.age}")
+
+    # Another method to update the age of a person.
+    def birthday(self):
+        self.age += 1
+        print(f"Happy Birthday, {self.name}! You are now {self.age} years old.")
+
+# Create objects (instances) of the 'Person' class
+# 'person1' and 'person2' are now individual objects based on the 'Person' blueprint.
+person1 = Person("Vinoth", 25)
+person2 = Person("Anita", 30)
+
+# Call methods on the objects
+# We can use dot notation to call a method on a specific object.
+person1.display()
+person2.display()
+
+# Update an object's state using a method
+person1.birthday()
+person1.display()
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-cyan-600 hover:underline">Python Classes Documentation</a></li>
+                <li><a href="#" class="text-cyan-600 hover:underline">Python OOP Tutorial for Beginners</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

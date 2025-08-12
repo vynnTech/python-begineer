@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 9: JavaScript Control Structures Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-yellow-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 9: JavaScript — Control Structures</h1>
+            <p class="text-gray-600 text-lg">
+                Today, we'll learn about control structures, which are essential for making decisions and performing actions repeatedly in your code.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Using `if/else` statements for conditional logic</li>
+                <li>How to use `for` loops to iterate a specific number of times</li>
+                <li>Creating `while` loops for repeating actions based on a condition</li>
+                <li>Building more dynamic and interactive functions</li>
+            </ul>
+        </div>
+
+        <!-- Conditional Statements Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Conditional Statements (`if`, `else if`, `else`)</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Conditional statements allow your code to make decisions. The `if` statement checks a condition; if it's true, it executes a block of code. You can add `else if` and `else` to handle other possibilities.
+            </p>
+            <div class="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+                <p class="text-sm md:text-base font-mono">
+                    `if (score >= 90) { ... } else if (score >= 75) { ... } else { ... }`
+                </p>
+            </div>
+        </div>
+
+        <!-- Loops Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Loops (`for`, `while`)</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Loops are used to execute a block of code multiple times. A **`for` loop** is great for a known number of iterations, while a **`while` loop** continues as long as a specified condition is true.
+            </p>
+            <div class="bg-gray-50 p-4 rounded-lg border-2 border-gray-200 space-y-2">
+                <p class="text-sm md:text-base font-mono">
+                    `for (let i = 0; i < 5; i++) { ... }`
+                </p>
+                <p class="text-sm md:text-base font-mono">
+                    `while (count > 0) { ... }`
+                </p>
+            </div>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: Control Structures</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Click the button to run a JavaScript function that uses `if/else` to determine a grade and `for`/`while` loops to count.
+            </p>
+            <div class="bg-gray-50 p-6 rounded-lg border-2 border-gray-200 text-center">
+                <button onclick="runControlStructures()" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+                    Run Example
+                </button>
+                <div id="output" class="mt-4 text-left p-4 bg-gray-100 rounded-lg whitespace-pre-wrap"></div>
+            </div>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code>&lt;script&gt;
+  function runControlStructures() {
+    let outputText = "";
+
+    // If/Else example
+    let score = 75;
+    if (score >= 90) {
+      outputText += "Grade: A\n";
+    } else if (score >= 75) {
+      outputText += "Grade: B\n";
+    } else if (score >= 60) {
+      outputText += "Grade: C\n";
+    } else {
+      outputText += "Grade: F\n";
+    }
+
+    // For loop example
+    outputText += "\nNumbers from 1 to 5:\n";
+    for (let i = 1; i <= 5; i++) {
+      outputText += i + " ";
+    }
+
+    // While loop example
+    outputText += "\n\nCountdown from 5:\n";
+    let count = 5;
+    while (count > 0) {
+      outputText += count + " ";
+      count--;
+    }
+
+    document.getElementById("output").textContent = outputText;
+  }
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-yellow-600 hover:underline">MDN Web Docs - Conditional Statements</a></li>
+                <li><a href="#" class="text-yellow-600 hover:underline">MDN Web Docs - Loops and iteration</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

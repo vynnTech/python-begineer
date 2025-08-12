@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 18: Python Data Structures Bloc Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <!-- Main Container with a max-w for readability -->
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Main Title Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-teal-600">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-2">Day 18: Python Data Structures</h1>
+            <p class="text-gray-600 text-lg">
+                Building on our knowledge of variables, today we'll learn how to store and manage collections of data using Python's core **data structures**.
+            </p>
+        </div>
+
+        <!-- What You'll Learn Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">What You'll Learn</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li>Working with **Lists** (ordered, mutable collections).</li>
+                <li>Using **Tuples** (ordered, immutable collections).</li>
+                <li>Creating and accessing data in **Dictionaries** (key-value pairs).</li>
+                <li>Understanding **Sets** (unordered collections of unique items).</li>
+                <li>Performing common operations on these data structures.</li>
+            </ul>
+        </div>
+
+        <!-- Try It Yourself Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Try It Yourself: The Code</h2>
+            <p class="text-gray-700 text-lg mb-4">
+                Below is the Python code that demonstrates these different data structures. You can run this code to see how each type behaves and how you can interact with it.
+            </p>
+            <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm md:text-base mt-4"><code># Day 18 - Python Data Structures
+
+# This code explores four fundamental Python data structures: lists, tuples, dictionaries, and sets.
+
+# --- Code Example ---
+
+# List - an ordered, mutable (changeable) collection.
+# Lists are created using square brackets [].
+fruits = ["apple", "banana", "cherry"]
+print("Fruits:", fruits)
+
+# We can modify lists by adding new items.
+fruits.append("orange")  # add item to the end
+print("After append:", fruits)
+
+# We can access items by their index (position), starting from 0.
+print("First fruit:", fruits[0])
+
+# Tuple - an ordered, immutable (unchangeable) collection.
+# Tuples are created using parentheses ().
+coordinates = (10, 20)
+print("Coordinates:", coordinates)
+# If you uncomment the line below, it will cause an error because tuples are immutable.
+# coordinates[0] = 15
+
+# Dictionary - an unordered collection of key-value pairs.
+# Dictionaries are created using curly braces {}.
+person = {"name": "Vinoth", "age": 25, "city": "Chennai"}
+print("Person:", person)
+
+# We can access values using their associated keys.
+print("Name:", person["name"])
+
+# We can also update values in a dictionary.
+person["age"] = 26  # update value for the key 'age'
+print("Updated Age:", person["age"])
+
+# Set - an unordered collection of unique items.
+# Sets are useful for removing duplicate values.
+unique_numbers = {1, 2, 3, 2, 1}
+print("Unique numbers:", unique_numbers) # The output will be {1, 2, 3}
+
+# Common operations on data structures
+print("Length of fruits list:", len(fruits))
+print("Keys in person dictionary:", list(person.keys()))
+print("Values in person dictionary:", list(person.values()))
+
+# Looping over dictionary items
+# This is a common way to access both the key and value of each item.
+print("Person details:")
+for key, value in person.items():
+    print(f"{key}: {value}")
+</code></pre>
+        </div>
+
+        <!-- Resources Block -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Resources to Explore</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                <li><a href="#" class="text-teal-600 hover:underline">Python Lists Documentation</a></li>
+                <li><a href="#" class="text-teal-600 hover:underline">Python Dictionaries Documentation</a></li>
+                <li><a href="#" class="text-teal-600 hover:underline">Python Tuples and Sets Documentation</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
